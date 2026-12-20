@@ -11,6 +11,45 @@
 
 </div>
 
+## 🐸 offmute has a successor: offmute-v2
+
+In [offmute-v2](https://github.com/SouthBridgeAI/offmute-v2), Gemini still does the listening, and a speech recognizer now keeps the clock: every turn is timed to the word, each voice keeps one label for the whole recording, and a second model checks every name before it's written down. Trying it is one command:
+
+```bash
+npx offmute-v2 meeting.mp4
+```
+
+What changed, side by side:
+
+| | offmute | offmute-v2 |
+| --- | --- | --- |
+| **Timing** | No timestamps: lines read `~[Speaker Name]~: text` | `[mm:ss]` on every turn, word-accurate subtitles, and each word's time in the JSON, on a speech recognizer's clock (AssemblyAI by default; ElevenLabs Scribe or Whisper on Groq also work) |
+| **Who's speaking** | Gemini labels each 10-minute chunk, seeing the last 20 lines of the one before | Each voice keeps one label across the whole recording, and an interjection folded into someone else's turn is split out at the word |
+| **Names** | Named by Gemini when it can tell | Two models name the speakers separately and must agree, or quote the line where the name is said. A voice nobody names stays "Speaker A", and in a terminal offmute asks you who it is; `offmute-v2 rename` fixes a name later without a re-run |
+| **A chunk that fails** | After three tries, `[Transcription error for chunk N]` in the transcript | Each chunk is checked against what the recognizer heard; one that comes back short is transcribed again in halves, and anything still missing is filled in from the recognizer |
+| **Tone and notes** | Emotions, tone and pauses written into the text | Tone where the delivery says something (_(joking)_, _(hesitant)_), plus `[laughs]`, `[trails off]`, `[typing]` and `[door closes]` where they happen, and silences of 5 s or more measured from the clock; `--no-notes` for the words alone |
+| **Formats** | A Markdown transcript | Markdown, SRT subtitles, a one-file HTML page to share, plain text, and JSON |
+| **Report** | `--report`: a one-page report, written section by section | `--summary`: the TL;DR, decisions, action items, where each person stood, and open questions |
+| **Cost** | Not shown | An estimate before anything is spent and an itemized receipt after (about $0.40–0.80 for a 30-minute meeting on the default model); `offmute-v2 stats` keeps the running total |
+| **Stopping halfway** | A re-run starts from the beginning | Stop any time: the same command carries on from what finished and pays for nothing twice. Another format from a finished run takes about 2 seconds and costs nothing |
+| **New recordings** | — | `offmute-v2 watch ~/Recordings` transcribes each recording as it lands, never does one twice, and sends a notification when each transcript is ready |
+| **Privacy** | Uploaded audio deleted after each call | Zero storage, on by default: every Gemini request asks Google to keep nothing, uploads are deleted as each call returns, and AssemblyAI's copy of the transcript is deleted once offmute has its own |
+| **Models** | Gemini 2.5 Pro by default; Flash, Flash Lite and Gemini 3 previews | Gemini 4 Hydrogen by default, `--pro` for Gemini 4 Argon, or any Gemini model by name; naming and summaries on DeepSeek, Gemini, GLM, Kimi, GPT or Claude |
+| **In your code** | `generateDescription`, `generateTranscription`, `generateReport` | One `transcribe()` call with progress events, every stage exported on its own, and a browser build (`offmute-v2/browser`) |
+| **Setup** | Checks for ffmpeg and a Gemini key | `offmute-v2 doctor` checks ffmpeg, your keys and each provider live; `offmute-v2 models` shows what your keys unlock |
+
+Switching over:
+
+- **Keys:** `GEMINI_API_KEY` as before, plus one for the clock: `ASSEMBLYAI_API_KEY` (about $0.15 an hour of audio), or `GROQ_API_KEY` with `--timestamped whisper-groq` for free Whisper timing. Without one, the default run stops and says which to add.
+- **Node 20 or later** (offmute ran on 14).
+- **`-i` means something else:** it now picks the cache folder, so `-i "Focus on action items"` would keep the cache in a folder of that name and send no instructions. Write `--instructions "Focus on action items"`.
+- **Other flags:** `--report` is now `--summary`; `--model` takes a Gemini model id rather than `pro` or `flash`; chunk length is in seconds (`--chunk-seconds 1200` for `-ac 20`); screenshots are `--screenshots 8`; and every run is cached, so there's no `-s`.
+- **Output:** the transcript is `meeting.md` next to the recording, where offmute wrote `meeting_transcription.md`.
+
+The original offmute README follows.
+
+---
+
 ## 🚀 Features
 
 - 🎯 **Transcription & Diarization**: Convert audio/video content to text while identifying different speakers
