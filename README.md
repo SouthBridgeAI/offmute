@@ -23,7 +23,7 @@ What changed, side by side:
 
 | | offmute | offmute-v2 |
 | --- | --- | --- |
-| **Timing** | No timestamps: each line is `~[Name]~: text` | `[mm:ss]` on every turn, word-accurate subtitles, and each word's time in the JSON, on a speech recognizer's clock (AssemblyAI by default; ElevenLabs Scribe or Whisper on Groq also work) |
+| **Timing** | Lines like `~[Name]~: text`, with no timestamps | `[mm:ss]` on every turn, word-accurate subtitles, and each word's time in the JSON, on a speech recognizer's clock (AssemblyAI by default; ElevenLabs Scribe or Whisper on Groq also work) |
 | **Who's speaking** | Gemini labels each 10-minute chunk, seeing the last 20 lines of the one before | Each voice keeps one label across the whole recording, and an interjection folded into someone else's turn is split out at the word |
 | **Names** | Named by Gemini when it can tell | Two models name the speakers separately and must agree, or quote the line where the name is said. A voice nobody names stays "Speaker A", and in a terminal offmute asks you who it is; `offmute-v2 rename` fixes a name later without a re-run |
 | **A chunk that fails** | After three tries, `[Transcription error for chunk N]` in the transcript | Each chunk is checked against what the recognizer heard; one that comes back short is transcribed again in halves, and anything still missing is filled in from the recognizer |
