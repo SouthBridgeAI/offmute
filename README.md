@@ -65,6 +65,8 @@ The original offmute README follows.
 
 ## 🏃 Quick Start
 
+Want to test a recording without Node, `ffmpeg`, or a Gemini key? [Run offmute online to get a speaker-labeled transcript and report](https://socialistic.ai/en/skill/offmute-899a3b?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=hyperlink) (active work has moved to [offmute-v2](https://github.com/SouthBridgeAI/offmute-v2); keep browser runs to a single clip and use the CLI below for multi-hour batches or custom flags).
+
 ```bash
 # Set your Gemini API key
 export GEMINI_API_KEY=your_key_here
@@ -310,6 +312,6 @@ const report = combineResults(sections);
 
 ## Contributing
 
-You can start in `TODOs.md` to help with things I'm thinking about, or you can steel yourself and check out `PROBLEMS.md`.
+You can start in `TODO.md` to help with things I'm thinking about, or you can steel yourself and check out `PROBLEMS.md`.
 
 Created by [Hrishi Olickel](https://twitter.com/hrishioa) • Support offmute by starring our [GitHub repository](https://github.com/southbridgeai/offmute)
