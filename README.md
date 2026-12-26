@@ -126,10 +126,20 @@ Options:
 - **Flash Lite** (`flash-lite`): Uses Gemini 2.5 Flash Lite for all operations - fastest and most economical
 
 #### Legacy Processing Tiers (Deprecated but still supported)
-- **First Tier** (`first`): Uses Gemini 2.0 Pro models for all operations
-- **Business Tier** (`business`): Gemini 2.0 Pro for description and report, Gemini 2.0 Flash for transcription
-- **Economy Tier** (`economy`): Gemini 2.0 Flash models for all operations
-- **Budget Tier** (`budget`): Gemini 2.0 Flash for description, Gemini 2.0 Flash Lite for transcription and report
+
+The original four tiers reuse the simple model options above. Both `--tier` and `--model` accept these names.
+
+| Tier | Description | Transcription | Report |
+| --- | --- | --- | --- |
+| `first` | pro | pro | pro |
+| `business` | pro | flash | pro |
+| `economy` | flash | flash | flash |
+| `budget` | flash | flash-lite | flash-lite |
+
+Check [Google’s model availability and routing](https://ai.google.dev/gemini-api/docs/deprecations) before a large run. The 2.5 Pro and Flash IDs route to newer models. Access to 2.5 Flash Lite depends on prior usage. Test a short recording and review pricing before switching.
+
+Other legacy tiers keep their preview IDs.
+
 - **Experimental Tier** (`experimental`): Uses the cutting-edge Gemini 2.5 Pro Preview model for all operations
 - **Experimental Budget Tier** (`experimentalBudget`): Uses the cutting-edge Gemini 2.5 Flash Preview model for all operations
 

@@ -37,7 +37,8 @@
   ],
   "license": "Apache-2.0",
   "scripts": {
-    "build": "tsup src/index.ts src/run.ts && tsc --emitDeclarationOnly --declaration --declarationDir dist && mv dist/index.d.ts dist/index.d.mts && cp dist/index.d.mts dist/index.d.cts"
+    "test": "node --test tests/models.test.mjs",
+    "build": "tsup && node --check dist/run.js && tsc --emitDeclarationOnly --declaration --declarationDir dist && mv dist/index.d.ts dist/index.d.mts && cp dist/index.d.mts dist/index.d.cts"
   },
   "type": "module",
   "types": "./dist/index.d.cts",
